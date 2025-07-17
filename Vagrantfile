@@ -1,6 +1,3 @@
-# -*- mode: ruby -*-
-# vi: set ft=ruby :
-
 # _*_ mode: ruby _*_
 # vi: set ft=ruby:
 
@@ -19,7 +16,14 @@ Vagrant.configure("2") do |config|
 
   config.vm.synced_folder "./src",  "/var/www/project"
 
-  #7. Giữ lại provisioning cũ và thêm cái mới
+  # Giữ lại provisioning cũ và thêm cái mới
   config.vm.provision "shell", path: "scripts/bootstrap.sh"
   config.vm.provision "shell", path: "scripts/install-node.sh" # Thêm dòng này
+
+  # ... các dòng cấu hình khác ...
+ config.vm.provision "shell", path: "scripts/bootstrap.sh"
+ config.vm.provision "shell", path: "scripts/install-node.sh"
+ config.vm.provision "shell", path: "scripts/install-docker.sh"
+ # thêm dòng này
+  # ...
 end
