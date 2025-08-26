@@ -1,0 +1,10 @@
+FROM php:8.2-apache
+
+# Cài extension PHP cần thiết
+RUN docker-php-ext-install mysqli pdo pdo_mysql
+
+# Set thư mục làm việc
+WORKDIR /var/www/html
+
+# Giữ container chạy foreground để dev
+CMD ["apache2-foreground"]
